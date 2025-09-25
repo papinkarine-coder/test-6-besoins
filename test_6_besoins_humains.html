@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test des 6 Besoins Humains</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(52, 73, 94, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            background: rgba(41, 128, 185, 0.2);
+            border: 1px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: rgba(149, 165, 166, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            border-radius: 12px;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .question-container {
+            background: rgba(44, 62, 80, 0.8);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .question-number {
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .option-label {
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            opacity: 0;
+            position: absolute;
+        }
+
+        .radio-option label {
+            display: block;
+            width: 25px;
+            height: 25px;
+            background: rgba(189, 195, 199, 0.3);
+            border: 2px solid #bdc3c7;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: #3498db;
+            border-color: #2980b9;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .nav-button:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .page-info {
+            font-size: 1em;
+            color: #bdc3c7;
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+
+        .results-title {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            color: #3498db;
+        }
+
+        .results-content {
+            text-align: left;
+            background: rgba(44, 62, 80, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .need-result {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+
+        .need-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .need-score {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .need-description {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .options {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            
+            .radio-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">LES 6 BESOINS HUMAINS</h1>
+            <p class="subtitle">Test de personnalité interactif</p>
+        </div>
+
+        <div id="test-section">
+            <div class="instructions">
+                <h3>COMMENT FAIRE LE TEST</h3>
+                <p>Considérez honnêtement chaque énoncé et cochez la case pour :</p>
+                <br>
+                <p><strong>OUI</strong> pour "oui, c'est vraiment moi"</p>
+                <p><strong>EN PARTIE</strong> pour "c'est en partie comment je suis"</p>
+                <p><strong>NON</strong> pour "ce n'est probablement pas comment je suis"</p>
+                <br>
+                <p>Si vous ne savez pas si le cas s'applique, il est généralement préférable de cocher "non".</p>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill">0%</div>
+                </div>
+            </div>
+
+            <div id="questions-container"></div>
+
+            <div class="navigation">
+                <button class="nav-button" id="prev-btn" onclick="previousPage()" disabled>Précédent</button>
+                <span class="page-info" id="page-info">Page 1 / 6</span>
+                <button class="nav-button" id="next-btn" onclick="nextPage()">Suivant</button>
+            </div>
+        </div>
+
+        <div id="results-section" class="results-container">
+            <h2 class="results-title">VOS RÉSULTATS PERSONNALISÉS</h2>
+            <div id="results-content" class="results-content"></div>
+            <button class="nav-button" onclick="restartTest()" style="margin-top: 30px;">Recommencer le test</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "J'impressionne les gens.",
+            "Le sentiment d'appartenance est important pour moi.",
+            "J'ai besoin d'avoir les pieds sur terre.",
+            "Je n'ai pas peur de prendre des risques.",
+            "Je n'ai pas peur des changements.",
+            "Un échec n'est pas un échec si vous continuez d'essayer.",
+            "Je crois au juste retour des choses.",
+            "Je suis doué pour prendre soin des gens.",
+            "Je m'inquiète souvent de ce que l'on dit de moi.",
+            "J'aime avoir autant que possible de la stabilité dans ma vie.",
+            "C'est important d'apporter sa contribution dans son entourage.",
+            "J'aime développer de nouvelles idées et de nouveaux projets.",
+            "Je suis soucieux de la sécurité.",
+            "J'aime être un exemple pour les autres.",
+            "J'aime l'esprit de compétition.",
+            "Je déteste m'ennuyer.",
+            "Je sais comment me créer facilement des relations.",
+            "J'aspire à progresser continuellement.",
+            "Le danger ne me stimule jamais.",
+            "Avec mes proches, je suis celui qui donne le plus souvent.",
+            "Il y a toujours quelque chose de nouveau à apprendre.",
+            "J'ai besoin d'être comblé.",
+            "Je m'évalue régulièrement.",
+            "J'aime quand les choses sont prévisibles.",
+            "Je suis plus aimant que la plupart des gens.",
+            "La reconnaissance pour moi est très importante.",
+            "J'aime l'effort mental ou physique.",
+            "Je fais très attention à ne pas trop dépenser.",
+            "L'éducation est importante pour moi.",
+            "Je suis un leader.",
+            "Je cherche toujours à vivre de nouvelles expériences.",
+            "Parfois je me dépasse pour essayer d'aider les autres.",
+            "Ma routine et mes habitudes sont importantes pour moi.",
+            "Je suis fier de qui je suis.",
+            "Ce que j'aime dans le fait d'apprendre de nouvelles choses, c'est que cela m'ouvre de nouvelles perspectives.",
+            "Parfois le travail le plus important n'est pas celui pour lequel on est payé.",
+            "Je ne suis pas une personne aventurière.",
+            "Personne ne peut dire que je suis égoïste.",
+            "J'ai tendance à aller au-delà de mes limites.",
+            "J'aime me sentir important.",
+            "Chaque échec est une expérience d'apprentissage.",
+            "J'aime apprendre pour transmettre à mon tour ce que j'ai appris.",
+            "Je recherche l'unité dans ma relation.",
+            "J'aime faire la différence.",
+            "Si je ne peux anticiper les conséquences, je m'abstiens d'agir.",
+            "Je souffre quand je me sens bloqué.",
+            "J'aime le suspense.",
+            "Le prestige est très important pour moi.",
+            "Je suis romantique.",
+            "J'apprends tout le temps.",
+            "Donner est pour moi plus important que recevoir.",
+            "J'aime être le numéro un.",
+            "Je déteste prendre des risques de quelque sorte que ce soit.",
+            "J'aime évoluer continuellement.",
+            "J'aime consacrer mon énergie à de nobles causes.",
+            "J'aime être admiré par les autres.",
+            "Je suis fier de ma capacité à apprendre de nouvelles choses.",
+            "Nous sommes ici pour faire de ce monde, un monde meilleur.",
+            "J'aime grandir et me développer dans différents domaines.",
+            "Les relations personnelles sont la chose la plus importante dans ma vie.",
+            "Parfois je peux être intimidant.",
+            "Je cherche souvent de nouvelles manières de me divertir.",
+            "Je suis préoccupé par tout ce qui pourrait être risqué.",
+            "Être pleinement satisfait par le travail est plus important qu'être reconnu.",
+            "Je m'efforce d'améliorer mes connaissances.",
+            "Je suis proche des gens en leur donnant généreusement de mon temps et mon énergie.",
+            "J'aime prendre le temps de réfléchir avec attention avant d'entrer dans l'action.",
+            "Parfois j'aime éprouver les frissons occasionnés par la peur.",
+            "J'ai besoin de me sentir respecté.",
+            "Quand nous cessons d'évoluer nous mourons.",
+            "Le sentiment d'être ensemble est important pour moi.",
+            "Pour que la vie ait un sens, je dois laisser une trace dans ce monde.",
+            "Me sentir bien et à l'aise tout le temps, est important pour moi.",
+            "J'aime être impliqué dans des activités nombreuses et variées.",
+            "Je me compare toujours aux autres en matière de réussite.",
+            "J'ai besoin de passion dans ma relation amoureuse.",
+            "Si je n'apporte pas ma contribution aux autres, ma vie n'a pas de sens.",
+            "Quand je prends une décision, je pense à ce qui est le plus agréable.",
+            "Je ne supporte pas de ne rien faire.",
+            "J'ai besoin de me sentir en tout temps, le plus en sécurité possible.",
+            "Lorsque je prends un engagement, j'ai peur de passer à côté d'une meilleure occasion.",
+            "Je ne veux jamais être considéré comme un perdant.",
+            "Je ne me soucie pas d'avoir beaucoup de stabilité dans ma vie.",
+            "J'ai une mission."
+        ];
+
+        const questionsPerPage = 14;
+        let currentPage = 0;
+        let answers = {};
+
+        function displayQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            const startIndex = currentPage * questionsPerPage;
+            const endIndex = Math.min(startIndex + questionsPerPage, questions.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                
+                questionDiv.innerHTML = `
+                    <div class="question-number">${i + 1}.</div>
+                    <div class="question-text">${questions[i]}</div>
+                    <div class="options">
+                        <div class="radio-group">
+                            <span class="option-label">OUI</span>
+                            <div class="radio-option">
+                                <input type="radio" id="q${i}_oui" name="question_${i}" value="2">
+                                <label for="q${i}_oui"></label>
+                            </div>
+                        </div>
+                        <div class="radio-group">
+                            <span class="option-label">EN PARTIE</span>
+                            <div class="radio-option">
+                                <input type="radio" id="q${i}_partie" name="question_${i}" value="1">
+                                <label for="q${i}_partie"></label>
+                            </div>
+                        </div>
+                        <div class="radio-group">
+                            <span class="option-label">NON</span>
+                            <div class="radio-option">
+                                <input type="radio" id="q${i}_non" name="question_${i}" value="0">
+                                <label for="q${i}_non"></label>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+                
+                // Restore previous answers
+                if (answers[i] !== undefined) {
+                    const radio = document.querySelector(`input[name="question_${i}"][value="${answers[i]}"]`);
+                    if (radio) radio.checked = true;
+                }
+            }
+            
+            // Update navigation
+            updateNavigation();
+            updateProgress();
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const pageInfo = document.getElementById('page-info');
+            const totalPages = Math.ceil(questions.length / questionsPerPage);
+            
+            prevBtn.disabled = currentPage === 0;
+            
+            if (currentPage === totalPages - 1) {
+                nextBtn.textContent = 'VOIR LES RÉSULTATS';
+            } else {
+                nextBtn.textContent = 'SUIVANT';
+            }
+            
+            pageInfo.textContent = `Page ${currentPage + 1} / ${totalPages}`;
+        }
+
+        function updateProgress() {
+            const totalQuestions = questions.length;
+            const answeredQuestions = Object.keys(answers).length;
+            const percentage = Math.round((answeredQuestions / totalQuestions) * 100);
+            
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+        }
+
+        function saveCurrentAnswers() {
+            const startIndex = currentPage * questionsPerPage;
+            const endIndex = Math.min(startIndex + questionsPerPage, questions.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const selected = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (selected) {
+                    answers[i] = parseInt(selected.value);
+                }
+            }
+        }
+
+        function nextPage() {
+            saveCurrentAnswers();
+            
+            const totalPages = Math.ceil(questions.length / questionsPerPage);
+            
+            if (currentPage === totalPages - 1) {
+                showResults();
+            } else {
+                currentPage++;
+                displayQuestions();
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                saveCurrentAnswers();
+                currentPage--;
+                displayQuestions();
+            }
+        }
+
+        function calculateResults() {
+            const needs = {
+                certainty: { name: "Certitude/Sécurité", questions: [2, 4, 9, 12, 18, 23, 27, 36, 44, 52, 62, 79, 82], score: 0 },
+                uncertainty: { name: "Incertitude/Variété", questions: [5, 7, 15, 21, 30, 38, 46, 53, 58, 61, 68, 73, 81], score: 0 },
+                significance: { name: "Importance/Reconnaissance", questions: [0, 8, 14, 25, 29, 39, 47, 51, 55, 68, 74, 76, 81], score: 0 },
+                love: { name: "Amour/Connexion", questions: [1, 16, 19, 24, 31, 42, 48, 59, 65, 70, 75], score: 0 },
+                growth: { name: "Croissance", questions: [6, 11, 17, 20, 26, 28, 34, 40, 41, 49, 54, 56, 58, 69], score: 0 },
+                contribution: { name: "Contribution", questions: [10, 13, 35, 37, 43, 50, 57, 63, 64, 66, 71, 77, 83], score: 0 }
+            };
+
+            // Calculate scores
+            for (const [key, need] of Object.entries(needs)) {
+                let total = 0;
+                let count = 0;
+                
+                for (const questionIndex of need.questions) {
+                    if (answers[questionIndex] !== undefined) {
+                        total += answers[questionIndex];
+                        count++;
+                    }
+                }
+                
+                need.score = count > 0 ? Math.round((total / (count * 2)) * 100) : 0;
+            }
+
+            return needs;
+        }
+
+        function showResults() {
+            const results = calculateResults();
+            
+            // Sort needs by score
+            const sortedNeeds = Object.entries(results).sort((a, b) => b[1].score - a[1].score);
+            
+            const testSection = document.getElementById('test-section');
+            const resultsSection = document.getElementById('results-section');
+            const resultsContent = document.getElementById('results-content');
+            
+            testSection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            
+            let resultsHTML = `
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h3 style="color: #3498db; font-size: 1.8em; margin-bottom: 20px;">VOTRE 1ER BESOIN EST LA ${sortedNeeds[0][1].name.toUpperCase()}</h3>
+                    <p style="font-size: 1.1em; line-height: 1.6;">
+                        Merci d'avoir participé à notre test.<br>
+                        Le test vous permettra d'avoir une vision claire des besoins les plus importants pour remplir votre vie. 
+                        Ça soulignera votre caractère, votre focus, votre énergie, votre santé et votre force.<br>
+                        Finalement, cette analyse résonnera votre but intrinsèque et comment l'atteindre.
+                    </p>
+                </div>
+                
+                <div style="border-top: 2px solid #3498db; padding-top: 30px;">
+                    <h3 style="text-align: center; color: #3498db; font-size: 1.5em; margin-bottom: 30px;">
+                        VOS RÉSULTATS PERSONNALISÉS
+                    </h3>
+            `;
+            
+            sortedNeeds.forEach(([key, need], index) => {
+                const descriptions = {
+                    certainty: "Le besoin de sécurité, de stabilité et de prévisibilité. Vous appréciez la routine, la planification et évitez les situations risquées.",
+                    uncertainty: "Le besoin de variété, de changement et de nouveauté. Vous aimez l'aventure, les défis et les expériences inattendues.",
+                    significance: "Le besoin de se sentir important, unique et reconnu. Vous cherchez la reconnaissance, le statut et à vous démarquer.",
+                    love: "Le besoin de connexion, d'appartenance et d'amour. Les relations humaines sont au cœur de vos priorités.",
+                    growth: "Le besoin d'évoluer, d'apprendre et de progresser constamment. Vous êtes motivé par le développement personnel.",
+                    contribution: "Le besoin de donner, d'aider et de laisser un impact positif. Vous trouvez du sens à servir les autres et la société."
+                };
+                
+                resultsHTML += `
+                    <div class="need-result" style="${index === 0 ? 'border-left-color: #e74c3c; background: rgba(231, 76, 60, 0.1);' : ''}">
+                        <div class="need-name">${index + 1}. ${need.name}</div>
+                        <div class="need-score">Score: ${need.score}%</div>
+                        <div class="need-description">${descriptions[key]}</div>
+                    </div>
+                `;
+            });
+            
+            resultsHTML += '</div>';
+            resultsContent.innerHTML = resultsHTML;
+        }
+
+        function restartTest() {
+            answers = {};
+            currentPage = 0;
+            
+            const testSection = document.getElementById('test-section');
+            const resultsSection = document.getElementById('results-section');
+            
+            resultsSection.style.display = 'none';
+            testSection.style.display = 'block';
+            
+            displayQuestions();
+        }
+
+        // Initialize the test
+        displayQuestions();
+        
+        // Add event listeners for real-time answer saving
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                saveCurrentAnswers();
+                updateProgress();
+            }
+        });
+    </script>
+</body>
+</html>
